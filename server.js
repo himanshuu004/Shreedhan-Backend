@@ -1,13 +1,17 @@
-const express = require("express")
-const app = express();
-// const connectDb=require("./config/connectionDB")
+const express = require("express");
+const mongoose = require("mongoose");
 const cors = require("cors");
-const { connect } = require("mongoose");
-const dotenv = require("dotenv").config()
+const dotenv = require("dotenv");
 
-const isConnected = false;
+dotenv.config();
 
-async function connectdb(){
+const app = express();
+
+// MongoDB connection
+let isConnected = false;
+
+async function connectDB() {
+  if (isConnected) return; // prevent reconnects
   try {
     await mongoose.connect(process.env.MONGO_URI, {
       useNewUrlParser: true,
@@ -18,25 +22,16 @@ async function connectdb(){
   } catch (error) {
     console.error("❌ Error connecting to MongoDB:", error.message);
   }
-};
+}
 
-app.use(express.json())
-app.use(cors())
+connectDB(); // connect once on startup
 
-app.use((req,res,next)=>{
-  if(!isConnected){
-    connectdb();
-  }
-  next();
-})
+// Middlewares
+app.use(express.json());
+app.use(cors());
 
-app.use("/reviews",require("./routes/reviews"))
+// Routes
+app.use("/reviews", require("./routes/reviews"));
 
-
-
-// const PORT = process.env.PORT || 5000;
-// app.listen(PORT,()=>{
-//     console.log(`Server is listening....${PORT}`)
-// })
-
-module.export = app
+// Export app for Vercel
+module.exports = app;
