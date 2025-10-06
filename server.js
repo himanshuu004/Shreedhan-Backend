@@ -32,9 +32,7 @@ app.use((req,res,next)=>{
 
 app.use("/reviews",require("./routes/reviews"))
 
-app.get("/",(req,res)=>{
-  res.json({message:"Reviews on way....!"})
-})
+
 
 // const PORT = process.env.PORT || 5000;
 // app.listen(PORT,()=>{
