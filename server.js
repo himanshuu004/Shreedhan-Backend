@@ -13,10 +13,7 @@ let isConnected = false;
 async function connectDB() {
   if (isConnected) return; // prevent reconnects
   try {
-    await mongoose.connect(process.env.MONGO_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(process.env.MONGO_URI);
     isConnected = true;
     console.log("✅ Connected to MongoDB successfully!");
   } catch (error) {
